@@ -1,3 +1,5 @@
+#!/usr/bin/env node
+
 import { intro, isCancel, outro, select, text, confirm } from "@clack/prompts"
 import { frameworks } from "./config/frameworks.js"
 import { languages } from "./config/languages.js"
