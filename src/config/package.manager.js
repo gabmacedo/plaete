@@ -1,0 +1,5 @@
+export const packageManagers = [
+  { label: "npm", value: "npm" },
+  { label: "yarn", value: "yarn" },
+  { label: "pnpm", value: "pnpm" },
+]

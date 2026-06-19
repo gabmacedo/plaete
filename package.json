@@ -1,0 +1,23 @@
+{
+  "name": "create-plaete",
+  "version": "1.0.0",
+  "description": "A simple CLI tool to create boilerplate projects",
+  "main": "src/index.js",
+  "bin": {
+    "create-plaete": "./src/index.js"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "node src/index.js",
+    "start": "node src/index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "Gabriel Macedo",
+  "author-email": "contato@gabmacedo.dev",
+  "license": "ISC",
+  "dependencies": {
+    "@clack/prompts": "^1.5.1",
+    "handlebars": "^4.7.9"
+  }
+}
