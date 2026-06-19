@@ -1,21 +1,48 @@
 {
   "name": "create-plaete",
   "version": "1.0.0",
-  "description": "A simple CLI tool to create boilerplate projects",
+  "description": "CLI to scaffold Node.js projects with language, framework, and ORM templates.",
+  "type": "module",
   "main": "src/index.js",
   "bin": {
-    "create-plaete": "./src/index.js"
+    "create-plaete": "src/index.js"
   },
-  "type": "module",
+  "files": [
+    "src",
+    "templates",
+    "README.md"
+  ],
   "scripts": {
     "dev": "node src/index.js",
     "start": "node src/index.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "check": "node --check src/index.js && node --check src/create.projects.js && node --check src/exec.dependencies.js && node --check src/render.js && node --check src/config/commands.js && node --check src/config/dependencies.js && node --check src/config/frameworks.js && node --check src/config/languages.js && node --check src/config/orms.js && node --check src/config/package.manager.js",
+    "test": "npm run check"
   },
-  "keywords": [],
-  "author": "Gabriel Macedo",
-  "author-email": "contato@gabmacedo.dev",
+  "keywords": [
+    "cli",
+    "scaffold",
+    "boilerplate",
+    "node",
+    "typescript",
+    "express",
+    "fastify"
+  ],
+  "author": {
+    "name": "Gabriel Macedo",
+    "email": "contato@gabmacedo.dev"
+  },
   "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gabmacedo/plaete.git"
+  },
+  "bugs": {
+    "url": "https://github.com/gabmacedo/plaete/issues"
+  },
+  "homepage": "https://github.com/gabmacedo/plaete#readme",
+  "engines": {
+    "node": ">=20.12.0"
+  },
   "dependencies": {
     "@clack/prompts": "^1.5.1",
     "handlebars": "^4.7.9"
