@@ -7,6 +7,10 @@ import {
 import { languagesByChoice } from "./config/languages.js"
 import { installDependencies } from "./exec.dependencies.js"
 import { renderTemplatesInFolder } from "./render.js"
+import { fileURLToPath } from "url"
+
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = path.dirname(__filename)
 
 export const createProject = async (
   projectName,
@@ -16,7 +20,7 @@ export const createProject = async (
   shouldInstall,
   packageManager,
 ) => {
-  const templatePath = path.join(process.cwd(), "templates")
+  const templatePath = path.join(__dirname, "..", "templates")
   const projectPath = path.join(process.cwd(), projectName)
 
   try {
@@ -46,7 +50,9 @@ export const createProject = async (
   ]
   const devDependencies = [
     ...selectedLanguage.devDependencies,
-    ...(language === "typescript" ? (devDependenciesByChoice[framework] ?? []) : []),
+    ...(language === "typescript"
+      ? (devDependenciesByChoice[framework] ?? [])
+      : []),
     ...(orm !== "none" ? (devDependenciesByChoice[orm] ?? []) : []),
   ]
 
