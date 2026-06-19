@@ -10,7 +10,9 @@
   "files": [
     "src",
     "templates",
-    "README.md"
+    "README.md",
+    "README.en-US.md",
+    "README.pt-BR.md"
   ],
   "scripts": {
     "dev": "node src/index.js",
